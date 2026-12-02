@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>olake-ui</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>olake-ui</h1>
+<p class="desc">Frontend &amp; BFF (Backend for frontend) for Olake. This includes the UI code and b</p>
+<div class="forknote">This is a fork of <a href="https://github.com/datazip-inc/olake-ui">datazip-inc/olake-ui</a>, kept for reference and contributions. It is not an original project.</div>
+<article><h1>OLake-UI</h1>
+<h1 align="center">
+    <a href="https://datazip.io/olake" rel="nofollow">
+        <img alt="olake" src="https://github.com/user-attachments/assets/d204f25f-5289-423c-b3f2-44b2194bdeaf" width="100" height="100" style="max-width: 100%; height: auto; max-height: 100px;; aspect-ratio: 100 / 100; background-color: var(--bgColor-muted); border-radius: 6px" class="js-gh-image-fallback">
+    </a>
+    <br>OLake
+</h1>
+<p align="center"><a href="https://github.com/datazip-inc/olake"><strong>OLake Go</strong></a> enables real-time data ingestion from databases, S3, and Kafka into Apache Iceberg. <br> <a href="https://github.com/datazip-inc/olake-fusion"><strong>OLake Fusion</strong></a> is a table management system for Apache Iceberg, helping teams to optimize performance and reduce storage costs. <br> Visit <a href="https://olake.io/" rel="nofollow">olake.io/docs</a> for the full documentation, and benchmarks</p>
+<p align="center">
+    <a href="https://github.com/datazip-inc/olake-ui/issues"><img alt="GitHub issues" src="https://camo.githubusercontent.com/7a3c6f0ab62e6a13cb8763c1cd6661b549b037dc8c25cecd088127cac0e4cc10/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6973737565732f646174617a69702d696e632f6f6c616b65" data-canonical-src="https://img.shields.io/github/issues/datazip-inc/olake" style="max-width: 100%;"></a> <a href="https://olake.io/docs" rel="nofollow"><img alt="Documentation" height="22" src="https://camo.githubusercontent.com/9c0a4b28259a01e4c66b6e515986c4a9aed33ab5aea331051840e0a7063fa3b0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f766965772d446f63756d656e746174696f6e2d626c75653f7374796c653d666f722d7468652d6261646765" data-canonical-src="https://img.shields.io/badge/view-Documentation-blue?style=for-the-badge" style="max-width: 100%; height: auto; max-height: 22px;"></a>
+    <a href="https://olake.io/slack/" rel="nofollow"><img alt="slack" src="https://camo.githubusercontent.com/132b62d2be04d0c0a1e7f4506bed30e6ca0e2e3c74740414e8fa0b7b477491a7/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4a6f696e2532304f7572253230436f6d6d756e6974792d536c61636b2d626c7565" data-canonical-src="https://img.shields.io/badge/Join%20Our%20Community-Slack-blue" style="max-width: 100%;"></a>
+</p>
+<h2>Overview</h2>
+<p>OLake-UI offers an intuitive web interface to configure, monitor, and manage your data replication jobs.</p>
+<ul>
+<li><a href="/ui/README.md">UI Readme</a></li>
+<li><a href="/server/README.md">Server Readme</a></li>
+<li><a href="/api-contract.md">API Contracts</a></li>
+</ul>
+<h2>Running with Docker Compose</h2>
+<p>This Docker Compose setup provides a comprehensive environment(OLake UI, Temporal worker, Temporal service, and dependencies) for demonstrating and exploring OLake's capabilities. This is the recommended way to get started for local development or evaluation.</p>
+<h3>Prerequisites</h3>
+<ul>
+<li><a href="https://docs.docker.com/get-docker/" rel="nofollow">Docker</a> installed and running (Docker Desktop recommended for Mac/Windows)</li>
+<li><a href="https://docs.docker.com/compose/" rel="nofollow">Docker Compose</a> (comes with Docker Desktop)</li>
+<li>Make sure port <code class="notranslate">8000</code> is available, as OLake UI is exposed on that port.</li>
+</ul>
+<h3>Quick Start</h3>
+<ol>
+<li>
+<p><strong>One-Command Setup:</strong></p>
+<p>Choose the setup that matches your use case:</p>
+<p><strong>Ingestion only</strong></p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml <span class="pl-k">|</span> docker compose -f - up -d</pre></div>
+<p><strong>Ingestion and Maintenance</strong></p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml <span class="pl-k">|</span> ENABLE_OPTIMIZATION=<span class="pl-s"><span class="pl-pds">"</span>true<span class="pl-pds">"</span></span> docker compose --profile fusion -f - up -d</pre></div>
+</li>
+<li>
+<p><strong>Access the services:</strong></p>
+<ul>
+<li><strong>OLake UI:</strong> <a href="http://localhost:8000" rel="nofollow">http://localhost:8000</a></li>
+<li><strong>Default login:</strong> Username: <code class="notranslate">admin</code>, Password: <code class="notranslate">password</code></li>
+</ul>
+</li>
+</ol>
+<h3>Optional Configuration</h3>
+<p><strong>Custom Admin User:</strong></p>
+<p>The stack automatically creates an initial admin user on first startup. To change the default credentials, edit the <code class="notranslate">x-signup-defaults</code> section in <code class="notranslate">docker-compose-v1.yml</code>:</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">x-signup-defaults</span>:
+<span class="pl-ent">username</span>: <span class="pl-s">&amp;defaultUsername "your-custom-username"</span>
+<span class="pl-ent">password</span>: <span class="pl-s">&amp;defaultPassword "your-secure-password"</span>
+<span class="pl-ent">email</span>: <span class="pl-s">&amp;defaultEmail "your-email@example.com"</span></pre></div>
+<p><strong>Custom Data Directory:</strong></p>
+<p>By default, data is stored in <code class="notranslate">${PWD}/olake-data</code> directory. To use a different location, edit the <code class="notranslate">x-app-defaults</code> section in <code class="notranslate">docker-compose-v1.yml</code>:</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">x-app-defaults</span>:
+  <span class="pl-ent">host_persistence_path</span>: <span class="pl-s">&amp;hostPersistencePath /your/host/path</span></pre></div>
+<p>Make sure the directory exists and is writable.</p>
+<p><strong>Encryption Modes:</strong></p>
+<p>Configure encryption in <code class="notranslate">docker-compose-v1.yml</code>:</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">x-encryption</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 1. For AWS KMS (starts with 'arn:aws:kms:'):</span>
+  <span class="pl-ent">key</span>: <span class="pl-s">&amp;encryptionKey "arn:aws:kms:..."</span>
+  
+  <span class="pl-c"><span class="pl-c">#</span> 2. For local AES-256 (any other non-empty string):</span>
+  <span class="pl-c"><span class="pl-c">#</span> key: &amp;encryptionKey "secret-key"  # Auto-hashed to 256-bit key</span>
+  
+  <span class="pl-c"><span class="pl-c">#</span> 3. For no encryption (not recommended for production):</span>
+  <span class="pl-c"><span class="pl-c">#</span> key: &amp;encryptionKey ""</span></pre></div>
+<ul>
+<li>KMS: Uses AWS Key Management Service for encryption/decryption</li>
+<li>Local: Uses AES-256-GCM with key derived from your passphrase</li>
+<li>Empty: No encryption (for development only)</li>
+</ul>
+<h3>Troubleshooting</h3>
+<ul>
+<li>If there are any file permission error, ensure the host persistence/config directory is writable by Docker.</li>
+<li>For complete logs, use:
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker-compose logs -f</pre></div>
+</li>
+<li>For logs specific to a service, use:
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker compose logs -f <span class="pl-k">&lt;</span>service_name<span class="pl-k">&gt;</span></pre></div>
+</li>
+</ul>
+<h3>Updating OLake UI Version</h3>
+<p>To update OLake UI to the latest version, use the command for your setup:</p>
+<p><strong>Ingestion only</strong></p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml <span class="pl-k">|</span> docker compose -f - down <span class="pl-k">&amp;&amp;</span> \
+curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml <span class="pl-k">|</span> docker compose -f - up -d</pre></div>
+<p><strong>Ingestion and Maintenance</strong></p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker ps -aq --filter name=fusion-cluster \
+<span class="pl-k">|</span> xargs -r docker rm -f<span class="pl-k">;</span> \
+curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml \
+<span class="pl-k">|</span> docker compose --profile fusion -f - down <span class="pl-k">&amp;&amp;</span> \
+curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml \
+<span class="pl-k">|</span> ENABLE_OPTIMIZATION=<span class="pl-s"><span class="pl-pds">"</span>true<span class="pl-pds">"</span></span> docker compose --profile fusion -f - up -d</pre></div>
+<p><strong>Note</strong>: Your data and configurations will be preserved as they are stored in persistent volumes and the <code class="notranslate">olake-data</code> directory.</p>
+<h3>Upgrading from legacy <code class="notranslate">docker-compose.yml</code></h3>
+<p>To upgrade from legacy <code class="notranslate">docker-compose.yml</code> that was used before <strong>Jan 30th 2026</strong>:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml <span class="pl-k">|</span> docker compose -f - down <span class="pl-k">&amp;&amp;</span> \
+curl -sSL https://raw.githubusercontent.com/datazip-inc/olake-ui/master/docker-compose-v1.yml <span class="pl-k">|</span> docker compose -f - up -d</pre></div>
+<h2>Contributing</h2>
+<p>We ❤️ contributions of all sizes and appreciate every improvement to the project. As always, thanks to our amazing contributors!</p>
+<ul>
+<li>To contribute to OLake-UI visit <a href="CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+<li>To contribute to OLake Go Repo, visit <a href="https://github.com/datazip-inc/olake">OLake Go Repository</a>.</li>
+<li>To contribute to OLake Fusion Repo, visit <a href="https://github.com/datazip-inc/olake-fusion">OLake Fusion Repository</a>.</li>
+<li>To contribute to OLake website and <a href="https://olake.io/docs" rel="nofollow">documentation</a>, visit <a href="https://github.com/datazip-inc/olake-docs/">OLake Docs Repository</a>.</li>
+</ul></article>
+<footer><a href="https://github.com/ZiadtahaM/olake-ui">View on GitHub</a></footer>
+</main></body></html>
